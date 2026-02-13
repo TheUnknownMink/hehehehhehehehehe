@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hehe❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ff85a1;
+            --bg: #fff0f3;
+            --glass: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            background: radial-gradient(circle, #fff0f3 0%, #ffccd5 100%);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        .bg-decor {
+            position: absolute;
+            width: 100%; height: 100%;
+            z-index: -1;
+            opacity: 0.5;
+            pointer-events: none; 
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            width: 100%;
+            max-width: 460px;
+            padding: 30px 20px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(255, 77, 109, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            text-align: center;
+            position: relative;
+        }
+
+        .slide { display: none; }
+        .active { display: block; animation: slideUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        h1 { 
+            font-family: 'Dancing Script', cursive; 
+            color: var(--primary); 
+            font-size: 2.2rem; 
+            margin: 10px 0;
+        }
+
+        p { color: #3f3c3c; font-size: 0.95rem; line-height: 1.6; font-weight: 300; }
+
+        .display-img {
+            width: 100%;
+            max-height: 600px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            border: 4px solid white;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            height: 60px;
+            position: relative;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            transition: transform 0.2s ease;
+        }
+
+        .btn-main { 
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white; 
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+            z-index: 10;
+        }
+
+        #noBtn, #popupNoBtn { 
+            background: #f0f0f0; 
+            color: #888; 
+            z-index: 5;
+        }
+
+        /* POPUP STYLING */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+        .popup {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 300px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem;
+            color: #ce4097;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        #final-msg {
+            display: none;
+            color: #2d6a4f;
+            font-weight: 600;
+            margin-top: 20px;
+            background: rgba(45, 106, 79, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px dashed #2d6a4f;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: var(--primary);
+            animation: float 4s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-decor" id="heartContainer"></div>
+
+    <div class="overlay" id="popupOverlay">
+        <div class="popup">
+            <p id="popupMsg" style="font-weight: 600; color: #ff4d6d;">Sige na bi... Sugot na ka? 🥺</p>
+            <div class="btn-container">
+                <button class="btn btn-main" onclick="forceYes()">Yes ❤️</button>
+                <button class="btn" id="popupNoBtn" onclick="showPopup()">No 😢</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div id="slide1" class="slide active">
+            <img src="https://i.pinimg.com/736x/9b/62/16/9b6216bf224145fb1adeeac18e4406c5.jpg" alt="Happy Valentines" class="display-img">
+            <h1>Hi love, Happy Valentine's!</h1>
+            <p>smile before you open HAHAHAHHAHA</p>
+            <button class="btn btn-main" onclick="nextSlide(1, 2)">Open Surprise 🎁</button>
+        </div>
+
+        <div id="slide2" class="slide">
+            <img src="https://i.pinimg.com/1200x/b1/8d/7d/b18d7de7f2c696328b4a52f054b32264.jpg" alt="Letter" class="display-img">
+            <h1>Letter for my palangga</h1>
+            <p> Happy Valentine’s Day, Love ❤️ Being with you is one of the best things that ever happened to me. Thank you for your patience, your warmth, and the way you make ordinary days feel special. I’m grateful for your smile, your support, and the comfort I feel whenever I talk to you. I may not be perfect, but I promise to keep choosing you, respecting you, and loving you more each day. I hope today reminds you how deeply appreciated and cherished you are. I’m lucky to call you mine. Iloveyouuuu ARRIANE COSADIO😘🤍 </p>
+            <div class="signature">From: Astig nimong uyab💋</div>
+            <button class="btn btn-main" onclick="nextSlide(2, 3)">Next 💖</button>
+        </div>
+
+        <div id="slide3" class="slide">
+            <img src="https://i.pinimg.com/736x/7b/2c/b7/7b2cb74228f32a871a543338ed6a2bee.jpg" alt="For You" class="display-img">
+            <h1>Flowers for you, love</h1>
+            <p> Hi love i know sige rakog sugsug nimo pero dapat mosugot ka magdate ta unya kay wamn kay choice ako may naa heheheh iloveyouuu loveeee, okay ra mn kaha nimo?</p>
+            
+            <div id="interactive-btns" class="btn-container">
+                <button class="btn btn-main" id="yesBtn" onclick="finish()">Yes! ❤️</button>
+                <button class="btn" id="noBtn" onclick="showPopup()">No 😢</button>
+            </div>
+            
+            <div id="final-msg">
+                Yay! Thank you love. <br> See you later!🥰
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            document.getElementById('heartContainer').appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+        setInterval(createHeart, 400);
+
+        function nextSlide(curr, next) {
+            document.getElementById('slide' + curr).classList.remove('active');
+            document.getElementById('slide' + next).classList.add('active');
+        }
+
+        // Logic for "No Escape" Popup
+        const messages = [
+            "Ayaw pag 'No' bi grrrr. Sige na please huhuhu? 🥺",
+            "Sure na gyud na? Di na mausab? sge raman kag no oy huhuhuhu😭",
+            "Magkita ta unya ba huhuhuhu. Sugot na ba grrr",
+            "Last chance na ni hmmmppp! Sugot na lagi huhuhuhu 💔"
+        ];
+        let noCount = 0;
+
+        function showPopup() {
+            const popupOverlay = document.getElementById('popupOverlay');
+            const popupMsg = document.getElementById('popupMsg');
+            const popupNoBtn = document.getElementById('popupNoBtn');
+
+            popupOverlay.style.display = 'flex';
+
+            if (noCount < messages.length) {
+                popupMsg.innerText = messages[noCount];
+                noCount++;
+            } else {
+                // Ika-upat na nga click, wala na'y No button
+                popupMsg.innerText = "HAHAHAHHA wala na kay ikyas, sge rakag no dah!!! Pag yes nalang HAHAHAHAH bleeee 😜";
+                popupNoBtn.style.display = 'none';
+            }
+        }
+
+        function forceYes() {
+            document.getElementById('popupOverlay').style.display = 'none';
+            finish();
+        }
+
+        function finish() {
+            document.getElementById('interactive-btns').style.display = 'none';
+            document.getElementById('final-msg').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
